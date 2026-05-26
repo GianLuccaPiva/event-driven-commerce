@@ -1,0 +1,22 @@
+# Maven
+target/
+*.jar
+*.war
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.code-workspace
+
+# Spring Boot
+*.log
+logs/
+
+# Environment
+.env
+
+# OS
+.DS_Store
+Thumbs.db
