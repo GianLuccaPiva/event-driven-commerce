@@ -20,3 +20,9 @@ logs/
 # OS
 .DS_Store
 Thumbs.db
+
+# Scripts locais
+exportar.sh
+
+# Estudo
+sessoes-de-estudo.txt
