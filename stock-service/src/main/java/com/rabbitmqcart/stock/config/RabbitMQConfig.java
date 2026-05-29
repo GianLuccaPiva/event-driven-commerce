@@ -1,6 +1,10 @@
 package com.rabbitmqcart.stock.config;
 
+
+import org.springframework.amqp.core.Binding;
+import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.DirectExchange;
+import org.springframework.amqp.core.Queue;
 import org.springframework.amqp.rabbit.connection.ConnectionFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.amqp.support.converter.Jackson2JsonMessageConverter;
@@ -15,11 +19,30 @@ public class RabbitMQConfig {
     public static final String ROUTING_KEY_STOCK_RESERVED = "stock.reserved";
     public static final String ROUTING_KEY_STOCK_UNAVAILABLE = "stock.unavailable";
 
+    public static final String STOCK_QUEUE = "stock-queue";
+    public static final String ORDER_EXCHANGE = "order-exchange";
+    public static final String ROUTING_KEY_ORDER_CREATED = "order.created";
+
     @Bean
     public DirectExchange stockExchange() {
         return new DirectExchange(STOCK_EXCHANGE);
     }
 
+    @Bean
+    public Queue stockQueue() {
+        return new Queue(STOCK_QUEUE, true);
+    }
+
+    @Bean
+    public DirectExchange orderExchange() {
+        return new DirectExchange(ORDER_EXCHANGE);
+    }
+
+    @Bean
+    public Binding stockBinding(Queue stockQueue, DirectExchange orderExchange) {
+        return BindingBuilder.bind(stockQueue).to(orderExchange).with(ROUTING_KEY_ORDER_CREATED);
+    }
+ 
     @Bean
     public MessageConverter jsonMessageConverter() {
         return new Jackson2JsonMessageConverter();

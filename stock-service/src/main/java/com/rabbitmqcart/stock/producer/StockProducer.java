@@ -14,7 +14,7 @@ public class StockProducer {
 
     private final RabbitTemplate rabbitTemplate;
 
-    public void publisStockReseverd(StockReservedEvent event) {
+    public void publishStockReserved(StockReservedEvent event) {
         rabbitTemplate.convertAndSend(
             RabbitMQConfig.STOCK_EXCHANGE,
             RabbitMQConfig.ROUTING_KEY_STOCK_RESERVED,
@@ -22,7 +22,7 @@ public class StockProducer {
         );
     }
 
-    public void publishStockUnvailable(StockUnavailableEvent event) {
+    public void publishStockUnavailable(StockUnavailableEvent event) {
         rabbitTemplate.convertAndSend(
             RabbitMQConfig.STOCK_EXCHANGE,
             RabbitMQConfig.ROUTING_KEY_STOCK_UNAVAILABLE,
